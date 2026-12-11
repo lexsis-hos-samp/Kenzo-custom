@@ -1,44 +1,66 @@
 {
+  "appName": "Kenzo Custom All",
   "appVersion": "1.0.0",
-  "updatedAt": "2026-12-11",
+  "updatedAt": "11 Desember 2026",
   "items": [
     {
-      "id": "discord-starter",
-      "name": "Discord Bot Starter",
-      "platform": "discord",
+      "id": "discord-demo",
+      "name": "Kenzo Discord Bot",
+      "category": "discord",
       "version": "1.0.0",
       "status": "NEW",
-      "description": "Template bot Discord untuk mulai dikembangkan.",
+      "fileSize": "—",
+      "description": "Tempat untuk bot Discord custom milik Kenzo. Isi deskripsi dan detail rilis saat file siap.",
       "features": [
-        "Command dasar",
-        "Konfigurasi token"
+        "Bot Discord",
+        "Custom commands"
       ],
+      "changelog": "Rilis awal katalog Kenzo.",
       "downloadUrl": ""
     },
     {
-      "id": "wa-starter",
-      "name": "WhatsApp Bot Starter",
-      "platform": "whatsapp",
+      "id": "whatsapp-demo",
+      "name": "Kenzo WhatsApp Bot",
+      "category": "whatsapp",
       "version": "1.0.0",
       "status": "NEW",
-      "description": "Template awal bot WhatsApp. Patuhi ketentuan WhatsApp.",
+      "fileSize": "—",
+      "description": "Tempat untuk bot WhatsApp custom. Pastikan implementasi mematuhi ketentuan layanan WhatsApp.",
       "features": [
-        "Menu awal",
-        "Konfigurasi"
+        "WhatsApp bot",
+        "Custom menu"
       ],
+      "changelog": "Rilis awal katalog Kenzo.",
       "downloadUrl": ""
     },
     {
-      "id": "telegram-starter",
-      "name": "Telegram Bot Starter",
-      "platform": "telegram",
+      "id": "telegram-demo",
+      "name": "Kenzo Telegram Bot",
+      "category": "telegram",
+      "version": "1.0.0",
+      "status": "NEW",
+      "fileSize": "—",
+      "description": "Tempat untuk bot Telegram custom milik Kenzo.",
+      "features": [
+        "Telegram bot",
+        "Custom commands"
+      ],
+      "changelog": "Rilis awal katalog Kenzo.",
+      "downloadUrl": ""
+    },
+    {
+      "id": "samp-client-demo",
+      "name": "Kenzo SAMP Client",
+      "category": "samp",
       "version": "1.0.0",
       "status": "UPDATE",
-      "description": "Template bot Telegram untuk dikustomisasi.",
+      "fileSize": "—",
+      "description": "Tempat untuk client, tools, dan file pendukung SAMP.",
       "features": [
-        "Command dasar",
-        "Konfigurasi bot"
+        "SAMP client",
+        "Tools & script"
       ],
+      "changelog": "Rilis awal katalog Kenzo.",
       "downloadUrl": ""
     }
   ]

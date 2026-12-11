@@ -1,8 +1,9 @@
 {
-  "name": "Kenzo custom",
-  "short_name": "Kenzo",
+  "name": "Kenzo Custom All",
+  "short_name": "Kenzo Custom",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0b1022",
-  "theme_color": "#0b1022"
+  "background_color": "#10162e",
+  "theme_color": "#10162e",
+  "description": "Private catalog for Discord, WhatsApp, Telegram and SAMP"
 }
