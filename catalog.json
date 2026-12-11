@@ -1,0 +1,45 @@
+{
+  "appVersion": "1.0.0",
+  "updatedAt": "2026-12-11",
+  "items": [
+    {
+      "id": "discord-starter",
+      "name": "Discord Bot Starter",
+      "platform": "discord",
+      "version": "1.0.0",
+      "status": "NEW",
+      "description": "Template bot Discord untuk mulai dikembangkan.",
+      "features": [
+        "Command dasar",
+        "Konfigurasi token"
+      ],
+      "downloadUrl": ""
+    },
+    {
+      "id": "wa-starter",
+      "name": "WhatsApp Bot Starter",
+      "platform": "whatsapp",
+      "version": "1.0.0",
+      "status": "NEW",
+      "description": "Template awal bot WhatsApp. Patuhi ketentuan WhatsApp.",
+      "features": [
+        "Menu awal",
+        "Konfigurasi"
+      ],
+      "downloadUrl": ""
+    },
+    {
+      "id": "telegram-starter",
+      "name": "Telegram Bot Starter",
+      "platform": "telegram",
+      "version": "1.0.0",
+      "status": "UPDATE",
+      "description": "Template bot Telegram untuk dikustomisasi.",
+      "features": [
+        "Command dasar",
+        "Konfigurasi bot"
+      ],
+      "downloadUrl": ""
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+KENZO CUSTOM PWA
+Upload seluruh isi folder ke hosting HTTPS statis seperti GitHub Pages. Buka URL di Chrome Android > menu titik tiga > Install app / Tambahkan ke layar utama. Edit catalog.json pada hosting untuk update daftar bot. Isi downloadUrl dengan tautan HTTPS file bot yang benar. Ini PWA, bukan APK native.
