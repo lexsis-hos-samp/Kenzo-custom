@@ -1,53 +1,128 @@
-<!doctype html>
-<html lang="id"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10162e"><meta name="description" content="Kenzo Custom All — private bot, client, script and tools hub">
-<link rel="manifest" href="./manifest.webmanifest"><title>Kenzo Custom All</title>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KENZO CUSTOM ALL - Your Custom, Your Collection.</title>
 <style>
-:root{color-scheme:dark;--bg:#10162e;--panel:#1b2545;--panel2:#222e52;--line:#34436d;--text:#f1f4ff;--muted:#aab7d8;--blue:#819dff;--cyan:#72d9ce}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2850 0,#10162e 48%,#0d1328 100%);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:760px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 15px calc(32px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;padding:14px 15px;background:#1b2647;border:1px solid #34436d;border-radius:19px;box-shadow:0 8px 25px #060b1c55}
-.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#9ab0ff,#536fce);display:grid;place-items:center;color:#111a38;font-size:25px;font-weight:900}.brand b{font-size:15px}.sub{font-size:10px;color:var(--muted);letter-spacing:1px}
-.pill{font-size:10px;padding:5px 9px;border-radius:20px;background:#173c3a;color:#8ae4d5;border:1px solid #28655f}
-.hero{margin:15px 0;background:linear-gradient(120deg,#293b6b,#1b274b 75%);border:1px solid #3c5082;border-radius:20px;padding:20px 18px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:#a9c1ff;font-weight:700}.hero h1{font-size:25px;line-height:1.15;margin:9px 0}.hero p{color:#c1cde9;margin:0;line-height:1.5;font-size:12px}
-.info{display:flex;justify-content:space-between;gap:12px;margin-top:15px;padding:11px 13px;border-radius:13px;background:#111a35aa;border:1px solid #3a4b77;font-size:11px;color:#b7c5e7}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 11px;font-weight:750;font-size:14px}.section-title small{font-weight:400;color:var(--muted);font-size:10px}
-.search{width:100%;margin:16px 0 10px;padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:#151f3d;color:white;font:inherit;outline:none}.search:focus{border-color:var(--blue)}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.cat{border:1px solid #394a78;background:#202d50;color:#dce5ff;border-radius:13px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:7px;font:inherit;font-size:11px;font-weight:700}.cat .ico{font-size:20px}.cat.active{background:#718df0;color:#101a39;border-color:#a8baff}
-.count{font-size:10px;color:var(--muted);margin:12px 2px}
-.list{display:grid;gap:11px}.item{background:linear-gradient(145deg,#202c50,#192443);border:1px solid #34446e;border-radius:17px;padding:14px;box-shadow:0 7px 18px #070c1c44}.itemtop{display:flex;justify-content:space-between;align-items:center;gap:8px}.kind{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#83ded2;font-weight:800}.status{font-size:9px;padding:4px 8px;border-radius:20px;background:#253c66;color:#c1d3ff}.status.update{background:#4a3d1c;color:#ffe08a}.status.new{background:#173c36;color:#8ce6ce}.item h3{font-size:15px;margin:7px 0 3px}.meta{font-size:10px;color:#aebce0}.desc{font-size:11px;color:#c1cce5;line-height:1.5;margin:10px 0}.features{font-size:10px;color:#9fafd5;line-height:1.7}.actions{display:flex;align-items:center;gap:8px;margin-top:13px}.download,.detail{border:0;border-radius:10px;padding:10px 14px;font-weight:750;font-size:11px}.download{background:linear-gradient(120deg,#91aaff,#6885e8);color:#101a39}.download:disabled{background:#394563;color:#9ba8c7}.detail{background:#29375d;color:#d8e2ff}
-.empty{padding:22px;text-align:center;color:var(--muted);background:#1a2544;border:1px dashed #46577f;border-radius:15px;font-size:12px}
-footer{text-align:center;color:#7f8db2;font-size:10px;letter-spacing:1px;margin:28px 0 5px}
-dialog{border:1px solid #40527f;border-radius:17px;background:#1a2544;color:var(--text);width:min(92%,520px);padding:18px}dialog::backdrop{background:#050918c9}.modalclose{float:right;background:#2b3a61;border:0;color:white;border-radius:8px;padding:7px 10px}
-@media(max-width:390px){.categories{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:22px}}
-</style></head><body><main>
-<header><div class="brand"><div class="logo">K</div><div><b>KENZO CUSTOM ALL</b><div class="sub">PRIVATE CLIENT & SCRIPT HUB</div></div></div><span class="pill">● ONLINE</span></header>
-<section class="hero"><div class="eyebrow">WELCOME TO KENZO CUSTOM</div><h1>Your Custom.<br>Your Collection.</h1><p>Bot, client, script, dan tools pilihan dalam satu tempat. Pilih kategori untuk melihat koleksi Kenzo.</p><div class="info"><span>KENZO RELEASE CHANNEL</span><span id="updated">Memuat update...</span></div></section>
-<input class="search" id="search" placeholder="⌕  Cari nama file atau deskripsi..." autocomplete="off">
-<div class="section-title"><span>KATEGORI UTAMA</span><small>Pilih kategori</small></div>
-<nav class="categories" id="cats">
-<button class="cat active" data-cat="all"><span class="ico">✦</span>Semua</button>
-<button class="cat" data-cat="discord"><span class="ico">🎮</span>Discord</button>
-<button class="cat" data-cat="whatsapp"><span class="ico">☏</span>WhatsApp</button>
-<button class="cat" data-cat="telegram"><span class="ico">➤</span>Telegram</button>
-<button class="cat" data-cat="samp"><span class="ico">🚘</span>SAMP</button>
-</nav>
-<div class="section-title"><span>KOLEKSI KENZO</span><small id="resultLabel">Semua file</small></div>
-<div class="count" id="count">Memuat katalog...</div><section class="list" id="list"></section>
-<footer>KENZO CUSTOM ALL • MADE FOR KENZO<br><a style="color:#9fb3ff" href="./admin.html">Panel pengelola katalog</a></footer>
-</main>
-<dialog id="modal"><button class="modalclose" id="close">Tutup ✕</button><div id="modalbody"></div></dialog>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,sans-serif}
+  body{background:#070b1a;color:#fff;min-height:100vh}
+  header{padding:22px 16px 10px;text-align:left;max-width:900px;margin:auto}
+  header h1{font-size:28px;letter-spacing:1px}
+  header h1 span{color:#3b82f6}
+  header p{color:#94a3b8;margin-top:4px;font-size:13px}
+  .search{max-width:900px;margin:14px auto;padding:0 16px}
+  .search input{width:100%;padding:13px 16px;border-radius:14px;border:1px solid #1e293b;background:#0f1730;color:#fff;outline:none;font-size:14px}
+  .cats{max-width:900px;margin:0 auto;padding:6px 16px;display:flex;gap:8px;flex-wrap:wrap}
+  .cats button{padding:8px 14px;border-radius:999px;border:1px solid #1e293b;background:#111a35;color:#cbd5e1;cursor:pointer}
+  .cats button.active{background:#2563eb;border-color:#2563eb;color:#fff}
+  .grid{max-width:900px;margin:10px auto;padding:0 16px 40px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,#141d3d,#0f1730);border:1px solid #1e293b;border-radius:18px;padding:16px}
+  .card .tag{font-size:10px;background:#1e293b;padding:4px 8px;border-radius:999px;color:#93c5fd}
+  .card h3{margin:10px 0 6px;font-size:16px}
+  .card p{color:#94a3b8;font-size:12px;line-height:1.5;min-height:36px}
+  .meta{font-size:11px;color:#64748b;margin:8px 0}
+  .btns{display:flex;gap:8px;margin-top:10px}
+  .btns button,.btns a{flex:1;text-align:center;padding:10px;border-radius:10px;border:none;cursor:pointer;text-decoration:none;font-size:13px;font-weight:600}
+  .detail{background:#1e293b;color:#fff}
+  .dl{background:#2563eb;color:#fff}
+  .dl.disabled{background:#334155;color:#94a3b8;cursor:not-allowed}
+  /* Modal */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center;z-index:99}
+  .modal.open{display:flex}
+  .sheet{background:#0f1730;width:100%;max-width:600px;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow:auto}
+  .sheet h2{font-size:18px}.sheet p{color:#94a3b8;font-size:13px;line-height:1.6;margin:10px 0}
+  .close{float:right;background:#1e293b;border:none;color:#fff;padding:6px 10px;border-radius:999px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>KENZO <span>CUSTOM ALL</span></h1>
+  <p>Your Custom, Your Collection. &copy; 2025 KENZO</p>
+  <p id="deviceInfo" style="margin-top:10px;color:#64748b">Mendeteksi perangkat...</p>
+</header>
+
+<div class="search">
+  <input id="q" placeholder="🔍 Cari bot, client, script, tools..." oninput="render()">
+</div>
+
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+
+<div class="modal" id="modal" onclick="if(event.target===this) closeModal()">
+  <div class="sheet">
+    <button class="close" onclick="closeModal()">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
 <script>
-const $=id=>document.getElementById(id);let catalog={items:[]},active='all';
-const labels={discord:'Discord',whatsapp:'WhatsApp',telegram:'Telegram',samp:'SAMP'};
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function validDownload(url){try{let u=new URL(url);return u.protocol==='https:'?u.href:''}catch{return ''}}
-function render(){let q=$('search').value.trim().toLowerCase();let rows=(catalog.items||[]).filter(x=>(active==='all'||x.category===active)&&(`${x.name||''} ${x.description||''} ${(x.features||[]).join(' ')}`).toLowerCase().includes(q));$('count').textContent=`${rows.length} file ditampilkan`;$('resultLabel').textContent=active==='all'?'Semua kategori':labels[active];$('list').innerHTML=rows.length?rows.map((x,i)=>{let url=validDownload(x.downloadUrl);let status=String(x.status||'READY').toLowerCase();return `<article class="item"><div class="itemtop"><span class="kind">${esc(labels[x.category]||x.category||'KENZO')}</span><span class="status ${status==='update'?'update':status==='new'?'new':''}">${esc(x.status||'READY')}</span></div><h3>${esc(x.name)}</h3><div class="meta">Versi ${esc(x.version||'1.0.0')}${x.fileSize?' • '+esc(x.fileSize):''}</div><p class="desc">${esc(x.description||'Tidak ada deskripsi.')}</p><div class="features">${(x.features||[]).map(esc).join('　•　')}</div><div class="actions"><button class="detail" data-detail="${i}">Detail</button><button class="download" ${url?'':'disabled'} data-download="${i}">${url?'⬇ Download':'Belum tersedia'}</button></div></article>`}).join(''):'<div class="empty">Belum ada file pada kategori ini.</div>'}
-$('cats').addEventListener('click',e=>{let b=e.target.closest('[data-cat]');if(!b)return;active=b.dataset.cat;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x===b));render()});
-$('search').addEventListener('input',render);
-$('list').addEventListener('click',e=>{let d=e.target.closest('[data-download]');if(d){let x=catalog.items.filter(x=>(active==='all'||x.category===active)&&(`${x.name||''} ${x.description||''} ${(x.features||[]).join(' ')}`).toLowerCase().includes($('search').value.trim().toLowerCase()))[Number(d.dataset.download)];let u=validDownload(x?.downloadUrl);if(u)location.href=u;return}let b=e.target.closest('[data-detail]');if(b){let x=catalog.items.filter(x=>(active==='all'||x.category===active)&&(`${x.name||''} ${x.description||''} ${(x.features||[]).join(' ')}`).toLowerCase().includes($('search').value.trim().toLowerCase()))[Number(b.dataset.detail)];if(!x)return;$('modalbody').innerHTML=`<div class="kind">${esc(labels[x.category]||x.category)}</div><h2>${esc(x.name)}</h2><p class="meta">Versi ${esc(x.version||'1.0.0')} • ${esc(x.status||'READY')}</p><p>${esc(x.description||'')}</p><h4>Informasi</h4><p class="meta">${esc(x.changelog||'Belum ada catatan update.')}</p><p class="meta">Ukuran: ${esc(x.fileSize||'Tidak dicantumkan')}</p>`;let u=validDownload(x.downloadUrl);if(u)$('modalbody').innerHTML+=`<p><a style="color:#a9bdff" href="${esc(u)}">Download file</a></p>`;$('modal').showModal()}});
-$('close').onclick=()=>$('modal').close();
-async function load(){try{let r=await fetch('./catalog.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();catalog=await r.json();$('updated').textContent='Update: '+(catalog.updatedAt||'tersedia');}catch(e){$('updated').textContent='Katalog offline';$('count').textContent='Katalog tidak dapat dimuat.'}render()}
-load();if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+let DATA = [];
+let activeCat = "Semua";
+const cats = ["Semua","Discord","WhatsApp","Telegram","SAMP"];
+
+async function load(){
+  try{
+    const r = await fetch("catalog.json?v=" + Date.now());
+    DATA = await r.json();
+  }catch(e){ DATA = []; }
+  renderCats(); render();
+}
+function renderCats(){
+  document.getElementById("cats").innerHTML = cats.map(c=>
+    `<button class="${c===activeCat?'active':''}" onclick="setCat('${c}')">${c}</button>`
+  ).join("");
+}
+function setCat(c){ activeCat=c; renderCats(); render(); }
+
+function render(){
+  const q = document.getElementById("q").value.toLowerCase();
+  const list = DATA.filter(x=>{
+    const okCat = activeCat==="Semua" || x.category===activeCat;
+    const okQ = !q || (x.title+" "+x.desc).toLowerCase().includes(q);
+    return okCat && okQ;
+  });
+  const grid = document.getElementById("grid");
+  if(!list.length){ grid.innerHTML = `<p style="grid-column:1/-1;color:#94a3b8;text-align:center;padding:30px">Belum ada item di kategori ini. Coba kategori lain.</p>`; return; }
+  grid.innerHTML = list.map((x,i)=>`
+    <div class="card">
+      <span class="tag">${x.category} • v${x.version}</span>
+      <h3>${x.title}</h3>
+      <p>${x.desc}</p>
+      <div class="meta">📦 ${x.size} • 🕒 ${x.updated} • ⬇️ ${x.downloads||0} unduhan</div>
+      <div class="btns">
+        <button class="detail" onclick="openDetail(${i})">Detail</button>
+        ${x.downloadUrl
+          ? `<a class="dl" href="${x.downloadUrl}" target="_blank" rel="noopener">⬇ Unduh</a>`
+          : `<button class="dl disabled">Segera Hadir</button>`}
+      </div>
+    </div>
+  `).join("");
+}
+function openDetail(i){
+  const x = DATA[i];
+  document.getElementById("modalBody").innerHTML = `
+    <span class="tag">${x.category}</span>
+    <h2 style="margin-top:10px">${x.title} - v${x.version}</h2>
+    <p>${x.desc}</p>
+    <p><b>Ukuran:</b> ${x.size}<br><b>Update:</b> ${x.updated}<br><b>Kategori:</b> ${x.category}</p>
+    <p>${x.detail || "Tidak ada detail tambahan."}</p>
+    ${x.downloadUrl ? `<a href="${x.downloadUrl}" target="_blank" rel="noopener" style="display:block;text-align:center;background:#2563eb;color:#fff;padding:12px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:12px">⬇ Unduh Sekarang</a>` : `<p style="color:#f59e0b">File ini belum dirilis di GitHub Releases.</p>`}
+  `;
+  document.getElementById("modal").classList.add("open");
+}
+function closeModal(){ document.getElementById("modal").classList.remove("open"); }
+
+// Info HP - aman, cuma dari browser, tidak ngirim kemana-mana
+try{
+  const nav = navigator;
+  document.getElementById("deviceInfo").innerText =
+    `Perangkat: ${nav.platform} • RAM: ${nav.deviceMemory||"?"} GB • CPU: ${nav.hardwareConcurrency||"?"} Core • ${nav.userAgent.includes("Android")?"Android":"Web"}`;
+}catch(e){}
+
+load();
+</script>
+</body>
+</html>

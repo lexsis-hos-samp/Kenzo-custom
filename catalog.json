@@ -1,67 +1,46 @@
-{
-  "appName": "Kenzo Custom All",
-  "appVersion": "1.0.0",
-  "updatedAt": "11 Desember 2026",
-  "items": [
-    {
-      "id": "discord-demo",
-      "name": "Kenzo Discord Bot",
-      "category": "discord",
-      "version": "1.0.0",
-      "status": "NEW",
-      "fileSize": "—",
-      "description": "Tempat untuk bot Discord custom milik Kenzo. Isi deskripsi dan detail rilis saat file siap.",
-      "features": [
-        "Bot Discord",
-        "Custom commands"
-      ],
-      "changelog": "Rilis awal katalog Kenzo.",
-      "downloadUrl": ""
-    },
-    {
-      "id": "whatsapp-demo",
-      "name": "Kenzo WhatsApp Bot",
-      "category": "whatsapp",
-      "version": "1.0.0",
-      "status": "NEW",
-      "fileSize": "—",
-      "description": "Tempat untuk bot WhatsApp custom. Pastikan implementasi mematuhi ketentuan layanan WhatsApp.",
-      "features": [
-        "WhatsApp bot",
-        "Custom menu"
-      ],
-      "changelog": "Rilis awal katalog Kenzo.",
-      "downloadUrl": ""
-    },
-    {
-      "id": "telegram-demo",
-      "name": "Kenzo Telegram Bot",
-      "category": "telegram",
-      "version": "1.0.0",
-      "status": "NEW",
-      "fileSize": "—",
-      "description": "Tempat untuk bot Telegram custom milik Kenzo.",
-      "features": [
-        "Telegram bot",
-        "Custom commands"
-      ],
-      "changelog": "Rilis awal katalog Kenzo.",
-      "downloadUrl": ""
-    },
-    {
-      "id": "samp-client-demo",
-      "name": "Kenzo SAMP Client",
-      "category": "samp",
-      "version": "1.0.0",
-      "status": "UPDATE",
-      "fileSize": "—",
-      "description": "Tempat untuk client, tools, dan file pendukung SAMP.",
-      "features": [
-        "SAMP client",
-        "Tools & script"
-      ],
-      "changelog": "Rilis awal katalog Kenzo.",
-      "downloadUrl": ""
-    }
-  ]
-}
+[
+  {
+    "title": "KENZO BOT - Discord",
+    "category": "Discord",
+    "version": "1.0",
+    "size": "2.1 MB",
+    "updated": "11 Des 2025",
+    "downloads": 0,
+    "desc": "Bot Discord punya lu. Auto reply, welcome, dan musik.",
+    "detail": "Cara install: download file-nya, extract, lalu jalankan sesuai README di dalam ZIP.",
+    "downloadUrl": "https://github.com/USERNAME-KAMU/Kenzo-kustom/releases/download/v1.0/kenzo-discord-bot.zip"
+  },
+  {
+    "title": "KENZO BOT - WhatsApp",
+    "category": "WhatsApp",
+    "version": "1.0",
+    "size": "3.4 MB",
+    "updated": "11 Des 2025",
+    "downloads": 0,
+    "desc": "Bot WhatsApp auto reply & sticker.",
+    "detail": "Butuh Node.js. Lihat README di dalam file.",
+    "downloadUrl": ""
+  },
+  {
+    "title": "KENZO BOT - Telegram",
+    "category": "Telegram",
+    "version": "1.0",
+    "size": "1.8 MB",
+    "updated": "11 Des 2025",
+    "downloads": 0,
+    "desc": "Bot Telegram simpel dan cepat.",
+    "detail": "Isi token bot di config.json",
+    "downloadUrl": ""
+  },
+  {
+    "title": "KENZO - SAMP Tools",
+    "category": "SAMP",
+    "version": "1.0",
+    "size": "4.2 MB",
+    "updated": "11 Des 2025",
+    "downloads": 0,
+    "desc": "Kumpulan tools SAMP legal punya lu, bukan client bajakan.",
+    "detail": "Isi: config, script, dan panduan install yang aman.",
+    "downloadUrl": ""
+  }
+]
