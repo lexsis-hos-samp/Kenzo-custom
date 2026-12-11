@@ -1,16 +1,19 @@
 # Kenzo Custom All
 
-Katalog PWA bergaya dark navy untuk Discord, WhatsApp, Telegram, dan SAMP.
+## File utama
+- `index.html`: katalog publik.
+- `catalog.json`: data item yang ditampilkan.
+- `admin.html`: editor katalog untuk membuat/mengubah item dan mengekspor `catalog.json`.
+- `manifest.webmanifest`: metadata instalasi PWA.
+- `sw.js`: service worker.
 
-## Update katalog
-Edit `catalog.json` di repository GitHub `lexsis-hos-samp/Kenzo-custom`, lalu commit ke branch `utama`.
-- Tambahkan item baru ke array `items`.
-- `category`: `discord`, `whatsapp`, `telegram`, atau `samp`.
-- Isi `downloadUrl` dengan URL HTTPS file yang benar.
-- Ubah `version`, `status`, `description`, `features`, `changelog`, `fileSize`, dan `updatedAt`.
+## Cara mengelola katalog dari Android
+1. Buka `admin.html` di website Kenzo Custom All.
+2. Muat katalog online atau pilih `catalog.json` yang sudah diunduh.
+3. Tambah/edit/hapus item, lalu tekan **Unduh catalog.json terbaru**.
+4. Upload file bot/script ke repository atau GitHub Releases terlebih dahulu.
+5. Salin link HTTPS file yang sudah diunggah ke kolom Link download pada panel, lalu ekspor ulang `catalog.json`.
+6. Upload file custom dan `catalog.json` ke repository `Kenzo-custom`, lalu Commit changes.
 
-## Akses admin
-Jangan menambahkan token GitHub ke `index.html`, JavaScript, atau aplikasi. GitHub Pages adalah situs statis; jika tombol admin menulis ke repo menggunakan token yang tertanam, pengunjung dapat mengambil token itu. Untuk menjaga agar hanya pemilik repo yang bisa menerbitkan update, lakukan perubahan lewat akun GitHub pemilik. Pastikan hanya akunmu yang memiliki akses tulis ke repository. Pengunjung hanya dapat melihat dan mengunduh katalog.
-
-## Deploy
-GitHub Pages: Settings > Pages > Deploy from a branch > `utama` > `/ (root)`.
+## Keamanan
+GitHub Pages adalah hosting statis. `admin.html` tidak menyimpan password/token GitHub dan tidak dapat mengunggah langsung ke repository dengan aman. Hak menerbitkan perubahan tetap dijaga oleh login dan permission akun GitHub pemilik. Jangan menaruh Personal Access Token di HTML/JavaScript atau membagikannya.

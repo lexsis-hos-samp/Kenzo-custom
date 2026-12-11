@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10162e"><title>Admin • Kenzo Custom All</title>
+<style>
+:root{color-scheme:dark;--bg:#10162e;--panel:#1b2545;--line:#34436d;--text:#f1f4ff;--muted:#aab7d8;--blue:#819dff;--cyan:#72d9ce}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,sans-serif}main{max-width:760px;margin:auto;padding:18px 14px 40px}
+header,.panel,.item{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:13px}
+header{display:flex;justify-content:space-between;align-items:center}h1{font-size:21px;margin:0}h2{font-size:15px;margin:0 0 12px}.muted,small{color:var(--muted)}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#111a35;color:white;font:inherit}
+textarea{min-height:76px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button,.btn{border:0;border-radius:10px;padding:11px 13px;background:#718df0;color:#101a39;font-weight:800;font:inherit;text-decoration:none;display:inline-block}
+button.secondary,.btn.secondary{background:#2a385e;color:#e1e9ff}button.danger{background:#572d43;color:#ffdbe7}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.item{padding:12px}.item b{display:block}.item small{display:block;margin-top:4px}
+.notice{border:1px solid #66552d;background:#342d1b;color:#ffe5a1;padding:12px;border-radius:12px;line-height:1.5;font-size:12px}
+#editor{display:none}.tag{font-size:10px;color:var(--cyan);font-weight:800}
+@media(max-width:480px){.grid{grid-template-columns:1fr}header{align-items:flex-start;gap:10px;flex-direction:column}}
+</style></head><body><main>
+<header><div><div class="tag">KENZO CUSTOM ALL</div><h1>Panel pengelola katalog</h1><small>Kelola nama, kategori, versi, deskripsi, dan link download.</small></div><a class="btn secondary" href="./index.html">Lihat katalog</a></header>
+<div class="notice"><b>Penting tentang keamanan:</b> halaman statis GitHub Pages tidak bisa menyimpan file ke GitHub dengan aman tanpa server atau token rahasia. Panel ini hanya membuat dan mengunduh <code>catalog.json</code> di perangkatmu. Untuk menerbitkan perubahan, login ke akun GitHub pemilik lalu unggah file melalui repository. Jangan pernah memasukkan GitHub token/password ke halaman ini.</div>
+<section class="panel">
+<h2>1. Muat katalog saat ini</h2>
+<label>Pilih catalog.json dari folder project</label><input id="importFile" type="file" accept=".json,application/json">
+<div class="actions"><button class="secondary" id="loadDefault">Muat katalog online</button><button class="secondary" id="reset">Kosongkan daftar</button></div>
+</section>
+<section class="panel">
+<h2>2. Tambah / edit item custom</h2>
+<input id="editId" type="hidden">
+<div class="grid">
+<div><label>Nama file / bot</label><input id="name" placeholder="Contoh: Kenzo Discord Bot"></div>
+<div><label>Kategori</label><select id="category"><option value="discord">Discord</option><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option><option value="samp">SAMP</option></select></div>
+<div><label>Versi</label><input id="version" placeholder="1.0.0"></div>
+<div><label>Status</label><select id="status"><option>NEW</option><option>UPDATE</option><option>READY</option><option>BETA</option></select></div>
+</div>
+<label>Deskripsi</label><textarea id="description" placeholder="Jelaskan fungsi file..."></textarea>
+<label>Fitur (pisahkan dengan koma)</label><input id="features" placeholder="Auto reply, Menu, Command">
+<label>Catatan update / changelog</label><textarea id="changelog" placeholder="Apa yang baru pada versi ini?"></textarea>
+<label>Link download HTTPS (isi setelah file diunggah ke GitHub)</label><input id="downloadUrl" type="url" placeholder="https://github.com/.../releases/download/...">
+<div class="actions"><button id="saveItem">Simpan item</button><button class="secondary" id="clearForm">Bersihkan form</button></div>
+</section>
+<section class="panel">
+<h2>3. Daftar item katalog</h2><div id="items"></div>
+<div class="actions"><button id="export">Unduh catalog.json terbaru</button><button class="secondary" id="copy">Salin JSON</button></div>
+</section>
+<section class="panel">
+<h2>4. Terbitkan melalui GitHub</h2>
+<p class="muted">Setelah mengunduh catalog.json, unggah file bot/script dan catalog.json ke repository Kenzo-custom. Gunakan GitHub sebagai akun pemilik agar hanya kamu yang dapat menerbitkan update.</p>
+<div class="actions"><a class="btn" href="https://github.com/lexsis-hos-samp/Kenzo-custom/upload/main" target="_blank" rel="noopener">Buka halaman upload GitHub</a></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let items=[];
+const catNames={discord:'Discord',whatsapp:'WhatsApp',telegram:'Telegram',samp:'SAMP'};
+function cleanUrl(v){try{let u=new URL(v);return u.protocol==='https:'?u.href:''}catch{return ''}}
+function safeId(){return 'kenzo-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6)}
+function clearForm(){['editId','name','version','description','features','changelog','downloadUrl'].forEach(k=>$(k).value='');$('category').value='discord';$('status').value='NEW'}
+function render(){ $('items').innerHTML=items.length?items.map((x,i)=>`<div class="item"><b>${esc(x.name)}</b><small>${esc(catNames[x.category]||x.category)} • v${esc(x.version)} • ${esc(x.status)}</small><small>${esc(x.description||'')}</small><div class="actions"><button class="secondary" data-edit="${i}">Edit</button><button class="danger" data-delete="${i}">Hapus</button></div></div>`).join(''):'<p class="muted">Belum ada item.</p>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('saveItem').onclick=()=>{let name=$('name').value.trim();if(!name){alert('Isi nama file terlebih dahulu.');return}
+let id=$('editId').value||safeId(),x={id,name,category:$('category').value,version:$('version').value.trim()||'1.0.0',status:$('status').value,fileSize:'',description:$('description').value.trim(),features:$('features').value.split(',').map(s=>s.trim()).filter(Boolean),changelog:$('changelog').value.trim(),downloadUrl:cleanUrl($('downloadUrl').value.trim())};
+let i=items.findIndex(a=>a.id===id);if(i>=0)items[i]=x;else items.push(x);clearForm();render()};
+$('items').onclick=e=>{let b=e.target.closest('[data-edit],[data-delete]');if(!b)return;let i=Number(b.dataset.edit??b.dataset.delete),x=items[i];if(b.dataset.delete!==undefined){if(confirm('Hapus item ini?')){items.splice(i,1);render()}return}
+$('editId').value=x.id;$('name').value=x.name;$('category').value=x.category;$('version').value=x.version;$('status').value=x.status;$('description').value=x.description;$('features').value=(x.features||[]).join(', ');$('changelog').value=x.changelog||'';$('downloadUrl').value=x.downloadUrl||'';window.scrollTo({top:0,behavior:'smooth'})};
+$('clearForm').onclick=clearForm;
+function catalog(){return {appName:'Kenzo Custom All',appVersion:'1.1.0',updatedAt:new Date().toISOString(),items}}
+function download(){let blob=new Blob([JSON.stringify(catalog(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='catalog.json';a.click();URL.revokeObjectURL(a.href)}
+$('export').onclick=download;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(catalog(),null,2));alert('JSON berhasil disalin.')}catch{alert('Clipboard tidak tersedia. Gunakan tombol Unduh catalog.json.')}};
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.items))throw Error();items=d.items;render();alert('Katalog berhasil dimuat.')}catch{alert('File JSON tidak valid atau tidak memiliki array items.')}};
+$('loadDefault').onclick=async()=>{try{let r=await fetch('./catalog.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();let d=await r.json();items=d.items||[];render();alert('Katalog online berhasil dimuat.')}catch{alert('Gagal memuat katalog online. Pilih catalog.json secara manual.')}};
+$('reset').onclick=()=>{if(confirm('Kosongkan semua item dari editor?')){items=[];render()}};
+render();
+</script></body></html>
